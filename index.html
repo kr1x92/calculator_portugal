@@ -109,9 +109,14 @@
             border-top-right-radius: 0;
             border-bottom-right-radius: 0;
             border-right: none;
+            /* Allow input to grow and fill available space */
+            flex-grow: 1;
+            /* Set a minimum width to prevent it from becoming too small */
+            min-width: 50px;
         }
         .currency-toggle {
             display: flex;
+            flex-shrink: 0; /* Prevent buttons from shrinking */
         }
         .currency-toggle button {
             display: flex;
@@ -202,6 +207,7 @@
         .result-value {
             font-weight: 600;
             color: var(--text-dark);
+            text-align: right; /* Align values to the right for better readability */
         }
         .result-value.positive {
             color: #10b981;
@@ -314,9 +320,50 @@
             cursor: not-allowed;
             transform: none;
         }
+        
+        /* --- MOBILE ADAPTATIONS --- */
         @media (max-width: 768px) {
+            body {
+                padding: 10px; /* Reduce padding on small screens */
+            }
+            .calculator {
+                padding: 15px; /* Reduce padding inside the main card */
+            }
+            h1 {
+                font-size: 22px; /* Slightly smaller main title */
+                margin-bottom: 20px;
+            }
+             .section {
+                padding: 15px;
+            }
             .results, .input-row {
-                grid-template-columns: 1fr;
+                grid-template-columns: 1fr; /* Stack columns */
+            }
+            .results {
+                gap: 15px; /* Reduce gap between result cards */
+            }
+            .result-card {
+                padding: 15px;
+            }
+            .comparison {
+                padding: 20px;
+            }
+            .comparison h3 {
+                font-size: 20px; /* Smaller title in comparison block */
+            }
+            .comparison .amount {
+                font-size: 30px; /* Smaller amount in comparison block */
+            }
+            button {
+                padding: 12px;
+                font-size: 16px;
+            }
+            .result-label, .result-value {
+                font-size: 13px; /* Slightly smaller text in results */
+            }
+            .total {
+                font-size: 16px;
+                padding: 12px;
             }
         }
     </style>
@@ -900,8 +947,8 @@
                 <div class="result-item"><span class="result-label">Удержано + Авансы:</span><span class="result-value">${totalPaid.toFixed(0)}€</span></div>
                 <div class="result-item"><span class="result-label">Налог к уплате (IRS):</span><span class="result-value negative">-${ti.irs.toFixed(0)}€</span></div>
                  <div class="total" style="background: ${tiFinalBalance >= 0 ? 'var(--success-start)' : 'var(--secondary-end)'}; margin-top: 5px;">
-                    <span>${tiFinalBalance >= 0 ? 'К ВОЗВРАТУ:' : 'К ДОПЛАТЕ:'}</span>
-                    <span>${Math.abs(tiFinalBalance).toFixed(0)}€</span>
+                     <span>${tiFinalBalance >= 0 ? 'К ВОЗВРАТУ:' : 'К ДОПЛАТЕ:'}</span>
+                     <span>${Math.abs(tiFinalBalance).toFixed(0)}€</span>
                 </div>
 
                 <div class="result-item" style="border-top: 2px solid var(--primary-end); margin-top: 15px; padding-top: 10px;">
@@ -954,7 +1001,7 @@
                 <div class="result-item"><span class="result-label">Налог к уплате (IRS):</span><span class="result-value negative">-${totalLdaIrs.toFixed(0)}€</span></div>
                 <div class="total" style="background: ${ldaFinalBalance >= 0 ? 'var(--success-start)' : 'var(--secondary-end)'}; margin-top:5px;">
                      <span>${ldaFinalBalance >= 0 ? 'К ВОЗВРАТУ:' : 'К ДОПЛАТЕ:'}</span>
-                    <span>${Math.abs(ldaFinalBalance).toFixed(0)}€</span>
+                     <span>${Math.abs(ldaFinalBalance).toFixed(0)}€</span>
                 </div>
                 <div class="result-item" style="margin-top:15px; border-top: 2px solid var(--primary-end); padding-top:10px;"><span class="result-label">Остаток в компании:</span><span class="result-value">${lda.retainedEarnings.toFixed(0)}€</span></div>
                 <div class="total"><span>💰 Чистый личный доход:</span><span>${lda.netIncome.toFixed(0)}€</span></div>
@@ -983,4 +1030,3 @@
     </script>
 </body>
 </html>
-
